@@ -1,0 +1,983 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #090314;
+  color: #f5f3ff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Deep Cosmic Purple Background */
+.page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #2e1065 0%, #14072b 48%, #070211 100%);
+}
+
+/* Moving Stars Layer */
+.stars-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
+}
+
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffffff, 0 0 15px #c084fc;
+  animation: driftAndTwinkle linear infinite;
+}
+
+@keyframes driftAndTwinkle {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-25px) translateX(18px) scale(1.25);
+  }
+  100% {
+    transform: translateY(-55px) translateX(35px) scale(0.8);
+    opacity: 0.2;
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #e9d5ff, #ffffff);
+  border-radius: 999px;
+  filter: drop-shadow(0 0 8px #ffffff);
+  opacity: 0;
+  animation: shoot 6s ease-in-out infinite;
+}
+
+.shooting-star:nth-child(1) {
+  top: 12%;
+  left: 16%;
+  animation-delay: 0.8s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 25%;
+  left: 62%;
+  animation-delay: 3.6s;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(24deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(310px) translateY(145px) rotate(24deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Main Container */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 34px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, #9333ea, #c084fc);
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.55);
+}
+
+/* Subtle White Glass Pill */
+.pak-badge {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 34px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #ffffff 45%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: #ddd6fe;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* Purple Frosted Glass Planner Bar with Subtle White Edge */
+.planner-bar {
+  background: rgba(24, 10, 48, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  margin-bottom: 30px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.input-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px 14px;
+  transition: all 0.2s ease;
+}
+
+.input-box:focus-within {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22);
+}
+
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #d8b4fe;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.input-box select,
+.input-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  outline: none;
+  font-family: inherit;
+}
+
+.input-box select option {
+  background: #1b0a38;
+  color: #ffffff;
+}
+
+/* Transport Toggle with Crisp White Active Pill */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toggle-group {
+  display: flex;
+  background: rgba(10, 4, 22, 0.75);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 4px;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #d8b4fe;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.toggle-btn:hover:not(.active) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* White Touch on Active Transport Button */
+.toggle-btn.active {
+  background: #ffffff;
+  color: #3b0764;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.28);
+}
+
+.budget-status {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-ok {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #a7f3d0;
+}
+
+.status-tight {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(253, 164, 175, 0.45);
+  color: #fecdd3;
+}
+
+/* Per-Person Financial Breakdown Strip */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.stat-card {
+  background: rgba(26, 11, 52, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.stat-card.highlight {
+  background: linear-gradient(135deg, rgba(126, 34, 206, 0.65), rgba(59, 7, 100, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 12px 32px rgba(147, 51, 234, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.stat-title {
+  font-size: 0.82rem;
+  color: #d8b4fe;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 1.62rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat-sub {
+  font-size: 0.79rem;
+  color: #cbd5e1;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-header h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.section-header span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3e8ff;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* 3-Column Interactive Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 22px;
+}
+
+.panel-card {
+  background: rgba(21, 9, 43, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 22px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-title-left svg {
+  color: #d8b4fe !important;
+}
+
+.item-row {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  transition: all 0.22s ease;
+}
+
+.item-row:last-child {
+  margin-bottom: 0;
+}
+
+.item-row:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.item-row.selected-item {
+  background: rgba(147, 51, 234, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 20px rgba(126, 34, 206, 0.28);
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.item-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3e8ff;
+  white-space: nowrap;
+}
+
+.badge.cheap {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.price-text {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Sleek Buttons with Subtle White Accent */
+.action-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  font-family: inherit;
+}
+
+/* Default Add Button: Translucent White-Purple Glass */
+.action-btn.add {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.action-btn.add:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
+}
+
+/* Selected/Added Button: Crisp White Pill with Deep Purple Text */
+.action-btn.added {
+  background: #ffffff;
+  color: #3b0764;
+  border: 1px solid #ffffff;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.32);
+}
+
+.action-btn.added:hover {
+  background: #f3e8ff;
+}
+
+/* Live My Custom Plan Summary Box */
+.my-plan-box {
+  margin-top: 32px;
+  background: rgba(28, 12, 58, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 22px;
+  padding: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.plan-header h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.plan-header h3 svg {
+  color: #d8b4fe !important;
+}
+
+.reset-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.plan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.plan-chip button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.plan-chip button:hover {
+  background: #ffffff;
+  color: #3b0764;
+}
+
+/* Other Cities Quick Explorer */
+.explore-section {
+  margin-top: 38px;
+}
+
+.city-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.city-pill {
+  background: rgba(24, 10, 48, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  color: #ffffff;
+  transition: all 0.22s ease;
+}
+
+.city-pill:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.city-pill.active {
+  background: rgba(126, 34, 206, 0.35);
+  border-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(147, 51, 234, 0.28);
+}
+
+.city-pill h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.city-pill p {
+  font-size: 0.82rem;
+  color: #d8b4fe;
+}
+/* =========================================================
+   WEATHER FORECAST & ROAD CONDITIONS SECTION
+   ========================================================= */
+.weather-road-section {
+  margin-top: 34px;
+  background: rgba(24, 10, 48, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.wr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wr-title-box h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wr-title-box p {
+  font-size: 0.85rem;
+  color: #d8b4fe;
+  margin-top: 4px;
+}
+
+/* Scenario Switcher (Mausam Saaf vs Mausam Kharab) */
+.scenario-toggle {
+  display: flex;
+  background: rgba(10, 4, 22, 0.8);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 4px;
+}
+
+.scenario-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #d8b4fe;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.scenario-btn.active-clear {
+  background: #ffffff;
+  color: #065f46;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25);
+}
+
+.scenario-btn.active-bad {
+  background: #fb7185;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(251, 113, 133, 0.35);
+}
+
+/* Day-by-Day Weather Cards Strip */
+.forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.day-weather-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.day-weather-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.day-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d8b4fe;
+  text-transform: uppercase;
+}
+
+.date-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 2px 0 8px;
+}
+
+.weather-temp {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 6px 0 2px;
+}
+
+.weather-desc {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+/* Journey Verdict Banner */
+.journey-verdict {
+  padding: 16px 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.verdict-clear {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  color: #d1fae5;
+}
+
+.verdict-bad {
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid rgba(253, 164, 175, 0.4);
+  color: #ffe4e6;
+}
+
+/* Road Points Grid */
+.road-points-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.road-point-card {
+  background: rgba(12, 5, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.road-point-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.road-point-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.risk-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.risk-pill.clear {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.risk-pill.bad {
+  background: rgba(244, 63, 94, 0.24);
+  color: #fda4af;
+}
+
+.road-point-desc {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+/* =========================================================
+   VEHICLE SELECTOR ADVICE & WHATSAPP / PDF SHARE BUTTONS
+   ========================================================= */
+.vehicle-bar {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vehicle-select-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+
+.vehicle-select-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d8b4fe;
+  white-space: nowrap;
+}
+
+.vehicle-select-group select {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.vehicle-select-group select option {
+  background: #1b0a38;
+  color: #ffffff;
+}
+
+.vehicle-tip {
+  font-size: 0.83rem;
+  color: #e9d5ff;
+  background: rgba(147, 51, 234, 0.2);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  padding: 8px 14px;
+  border-radius: 12px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #25d366;
+  color: #052e16;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
+  background: #20bd5a;
+  transform: translateY(-1px);
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  color: #3b0764;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pdf-btn:hover {
+  background: #f3e8ff;
+}
+
+@media print {
+  .stars-layer,
+  .planner-bar,
+  .action-btn,
+  .explore-section,
+  .share-actions,
+  .reset-btn,
+  .scenario-toggle {
+    display: none !important;
+  }
+  body,
+  .page-wrapper {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .stat-card,
+  .panel-card,
+  .weather-road-section,
+  .my-plan-box {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+  }
+  .stat-value,
+  .item-name,
+  h1,
+  h2,
+  h3 {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+}
